@@ -1,11 +1,42 @@
 # QR Code Generator
 
+[![CI](https://github.com/Master-626/qrcode-generator/actions/workflows/tests.yml/badge.svg)](https://github.com/Master-626/qrcode-generator/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/)
+
+**Make QR codes from your terminal: links, plain text, or a Wi-Fi login that phones can scan to join the network.**
+
+`qrgen` writes a PNG and never overwrites an existing file. The Wi-Fi code uses the standard `WIFI:` format, so a phone camera offers to join the network. You can also generate one QR code per line of a text file.
+
+<table>
+<tr>
+<td align="center"><img src="docs/example-url-qr.png" width="180" alt="QR code that opens https://github.com/Master-626/qrcode-generator"><br><sub>URL code: scan it to open this repo</sub></td>
+<td align="center"><img src="docs/example-wifi-qr.png" width="180" alt="Wi-Fi QR code for the sample network CafeGuest"><br><sub>Wi-Fi code for a sample network (CafeGuest)</sub></td>
+</tr>
+</table>
+
+![Real output of qrgen creating a URL QR code and a Wi-Fi QR code.](docs/demo.svg)
+
+<sub>Both images were made by the commands above them and read back with a QR decoder. Regenerate with [`docs/generate_demo.py`](docs/generate_demo.py).</sub>
+
+## Quick start
+
+Python 3.11+. Install from source (no PyPI release):
+
+```bash
+git clone https://github.com/Master-626/qrcode-generator.git
+cd qrcode-generator
+pip install .
+
+qrgen generate -d "https://example.com" -o site.png
+qrgen wifi --ssid "MyWiFi" --password "my-password" -o wifi.png
+qrgen batch -f urls.txt -o output_folder/      # one QR code per line of urls.txt
+```
+
 ## 简体中文摘要
 
 这是一个小巧的二维码工具，可以从命令行或 Python 生成文本、网址和 Wi-Fi 的 PNG 图片，也支持按行批量生成。Wi-Fi 的名称、密码和加密方式会按常见扫描器的规则转义；隐藏网络加上 `--hidden`。默认不覆盖已有文件。需要 Python 3.11 或更高版本。安装：`pip install .`。示例：`qrgen generate -d "https://example.com" -o site.png`，`qrgen wifi --ssid MyWiFi --password secret --hidden -o wifi.png`。测试：`pip install -e ".[dev]" && pytest`。
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Python Version](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/)
 
 Generate PNG QR codes for text, URLs, and Wi-Fi networks. Use it as the `qrgen` command or as the `qrcode_generator` library. The tool writes a new image and leaves existing files alone. Wi-Fi payloads follow the `WIFI:` text format used by common phone scanners.
 

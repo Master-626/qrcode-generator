@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="785" height="199" viewBox="0 0 785 199" role="img" aria-labelledby="title desc">
+<title id="title">qrgen: text, URL and Wi-Fi QR codes</title>
+<desc id="desc">Actual CLI output of qrgen creating a URL QR code and a Wi-Fi QR code PNG.</desc>
+<rect width="785" height="199" rx="16" fill="#0f172a"/>
+<text x="28" y="36" fill="#94a3b8" font-family="sans-serif" font-size="16">QRGEN: TEXT, URL AND WI-FI QR CODES</text>
+<path d="M28 53 H757" stroke="#334155"/>
+<g font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="14" xml:space="preserve">
+<text x="28" y="80" fill="#7dd3fc">$ qrgen generate -d https://github.com/Master-626/qrcode-generator -o repo-qr.png</text>
+<text x="28" y="103" fill="#86efac">✅ QR code saved to: repo-qr.png</text>
+<text x="28" y="126" fill="#e2e8f0"></text>
+<text x="28" y="149" fill="#7dd3fc">$ qrgen wifi --ssid CafeGuest --password "espresso42" -o wifi-qr.png</text>
+<text x="28" y="172" fill="#86efac">✅ WiFi QR code saved to: wifi-qr.png</text>
+</g>
+</svg>
