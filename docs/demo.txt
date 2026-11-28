@@ -1,0 +1,5 @@
+$ qrgen generate -d https://github.com/Master-626/qrcode-generator -o repo-qr.png
+✅ QR code saved to: repo-qr.png
+
+$ qrgen wifi --ssid CafeGuest --password "espresso42" -o wifi-qr.png
+✅ WiFi QR code saved to: wifi-qr.png
